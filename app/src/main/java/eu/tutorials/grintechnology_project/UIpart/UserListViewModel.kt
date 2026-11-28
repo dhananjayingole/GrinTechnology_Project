@@ -20,8 +20,8 @@ data class UserListUiState(
     val isInitialLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val isLoadingMore: Boolean = false,
-    val error: String? = null,          // full-screen error (nothing loaded yet)
-    val loadMoreError: String? = null,  // footer error (next page failed)
+    val error: String? = null,          // full-screen error 
+    val loadMoreError: String? = null,  // footer error
     val endReached: Boolean = false
 )
 
@@ -30,7 +30,7 @@ class UserListViewModel(private val repository: UserRepository) : ViewModel() {
     private val _state = MutableStateFlow(UserListUiState(isInitialLoading = true))
     val state: StateFlow<UserListUiState> = _state.asStateFlow()
 
-    // One-shot messages (snackbar)
+    // for One-shot messages 
     private val _events = Channel<String>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
